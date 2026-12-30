@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#a78bfa">
+<title>Daily Checklist 🐾</title>
+<style>
+  :root {
+    --bg1: #f5efff;
+    --bg2: #ffeaf3;
+    --card: #ffffff;
+    --ink: #4a3b6b;
+    --soft: #9b8ec4;
+    --accent: #6d4aff;
+    --accent-soft: #ede7ff;
+    --good: #3ecf8e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg1: #221c35;
+      --bg2: #2a1f31;
+      --card: #2e2747;
+      --ink: #efeafd;
+      --soft: #a89ecb;
+      --accent: #9d7bff;
+      --accent-soft: #3b3358;
+      --good: #3ecf8e;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "SF Pro Rounded", "Segoe UI", sans-serif;
+    background: linear-gradient(160deg, var(--bg1), var(--bg2));
+    min-height: 100vh;
+    color: var(--ink);
+    padding: max(16px, env(safe-area-inset-top)) 16px 40px;
+  }
+  .wrap { max-width: 480px; margin: 0 auto; }
+  header {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 6px;
+  }
+  h1 { font-size: 22px; letter-spacing: -0.3px; }
+  #date { font-size: 14px; color: var(--soft); font-weight: 600; }
+  .track {
+    height: 10px; border-radius: 99px; background: var(--accent-soft);
+    overflow: hidden; margin: 12px 0 4px;
+  }
+  .fill {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, var(--accent), #b18cff);
+    border-radius: 99px;
+    transition: width .35s ease;
+  }
+  #counter { font-size: 13px; color: var(--soft); margin-bottom: 14px; }
+  #party {
+    display: none;
+    background: linear-gradient(90deg, #d9fbef, #e8f6ff);
+    color: #1d7a55; border-radius: 16px;
+    padding: 10px 14px; font-weight: 700; font-size: 14px;
+    margin-bottom: 14px; text-align: center;
+  }
+  section.card {
+    background: var(--card);
+    border-radius: 24px;
+    padding: 16px 16px 12px;
+    margin-bottom: 16px;
+    box-shadow: 0 6px 18px rgba(109, 74, 255, 0.08);
+  }
+  .sec-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .sec-title { font-size: 17px; font-weight: 800; }
+  .sec-hint { font-size: 12px; color: var(--soft); }
+  .task {
+    display: flex; align-items: center; gap: 10px;
+    padding: 7px 0;
+  }
+  .chk {
+    flex: none;
+    width: 26px; height: 26px; border-radius: 50%;
+    border: 2px solid var(--accent);
+    background: transparent;
+    color: transparent;
+    font-size: 14px; font-weight: 900; line-height: 1;
+    cursor: pointer;
+    transition: all .15s ease;
+  }
+  .chk.on { background: var(--accent); color: #fff; }
+  .txt { flex: 1; font-size: 15px; font-weight: 500; word-break: break-word; }
+  .txt.done { text-decoration: line-through; color: var(--soft); }
+  .mini {
+    flex: none; border: none; background: transparent;
+    color: var(--soft); font-size: 14px; cursor: pointer;
+    padding: 4px; opacity: .7;
+  }
+  .mini:active { opacity: 1; }
+  form.add {
+    display: flex; gap: 8px; margin-top: 8px;
+    padding-top: 10px; border-top: 1px dashed var(--accent-soft);
+  }
+  form.add input {
+    flex: 1; border: none; outline: none;
+    background: var(--accent-soft);
+    border-radius: 12px; padding: 9px 12px;
+    font-size: 14px; color: var(--ink);
+    font-family: inherit;
+  }
+  form.add button {
+    flex: none; width: 38px; border: none; border-radius: 12px;
+    background: var(--accent); color: #fff;
+    font-size: 20px; font-weight: 700; cursor: pointer;
+  }
+  footer {
+    text-align: center; margin-top: 6px;
+  }
+  #reset {
+    border: none; background: transparent;
+    color: var(--soft); font-size: 12px; cursor: pointer;
+    text-decoration: underline; font-family: inherit;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <svg viewBox="0 0 64 64" width="52" height="52" aria-hidden="true">
+      <polygon points="12,32 16,7 29,19" fill="#6d4aff"/>
+      <polygon points="52,32 48,7 35,19" fill="#6d4aff"/>
+      <circle cx="32" cy="37" r="22" fill="#6d4aff"/>
+      <ellipse cx="24" cy="33" rx="5" ry="6.5" fill="#fff"/>
+      <ellipse cx="40" cy="33" rx="5" ry="6.5" fill="#fff"/>
+      <circle cx="25" cy="34" r="2" fill="#2d2350"/>
+      <circle cx="41" cy="34" r="2" fill="#2d2350"/>
+      <path d="M29 44 q3 3 6 0" stroke="#fff" fill="none" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <h1>Daily Checklist</h1>
+      <div id="date"></div>
+    </div>
+  </header>
+
+  <div class="track"><div class="fill" id="fill"></div></div>
+  <div id="counter"></div>
+  <div id="party">🎉 All done — what a lovely day!</div>
+
+  <div id="sections"></div>
+
+  <footer>
+    <button id="reset" data-action="resetDay">uncheck everything for today</button>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var KT = 'cute-todo-template-v1';
+  var KD = 'cute-todo-done-v1';
+  var KP = 'cute-todo-perfect-v1';
+
+  var SECTIONS = [
+    { id: 'morning', emoji: '☀️', name: 'Morning', hint: 'start the day soft' },
+    { id: 'noon',    emoji: '🌤️', name: 'Noon',    hint: 'midday reset' },
+    { id: 'evening', emoji: '🌙', name: 'Evening', hint: 'wind down' }
+  ];
+
+  var DEFAULTS = [
+    ['morning', 'Make the bed'],
+    ['morning', 'Drink a big glass of water'],
+    ['morning', 'Brush teeth + wash face'],
+    ['noon', 'Eat lunch away from screens'],
+    ['noon', 'Step outside for 10 minutes'],
+    ['noon', 'Tidy one small thing'],
+    ['evening', 'Clear the dishes'],
+    ['evening', 'Skincare + brush teeth'],
+    ['evening', 'Set out clothes for tomorrow']
+  ];
+
+  function load(key, fallback) {
+    try {
+      var raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (e) { return fallback; }
+  }
+  function save(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+  }
+  function todayStr(d) {
+    d = d || new Date();
+    return d.getFullYear() + '-' +
+      String(d.getMonth() + 1).padStart(2, '0') + '-' +
+      String(d.getDate()).padStart(2, '0');
+  }
+  function uid() {
+    return 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  }
+
+  var template = load(KT, null);
+  if (!template || !Array.isArray(template) || template.length === 0) {
+    template = DEFAULTS.map(function (p) {
+      return { id: uid(), section: p[0], text: p[1] };
+    });
+    save(KT, template);
+  }
+  var done = load(KD, {});
+  if (typeof done !== 'object' || done === null || Array.isArray(done)) done = {};
+  var perfect = load(KP, {});
+  if (typeof perfect !== 'object' || perfect === null || Array.isArray(perfect)) perfect = {};
+
+  function el(id) { return document.getElementById(id); }
+
+  function checkPerfect() {
+    var t = todayStr();
+    var dn = Object.keys(done[t] || {}).length;
+    if (template.length > 0 && dn === template.length) perfect[t] = true;
+    else delete perfect[t];
+    save(KP, perfect);
+  }
+
+  function streak() {
+    var n = 0;
+    var d = new Date();
+    if (!perfect[todayStr(d)]) d.setDate(d.getDate() - 1);
+    while (perfect[todayStr(d)]) { n++; d.setDate(d.getDate() - 1); }
+    return n;
+  }
+
+  function esc(s) {
+    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function render() {
+    var t = todayStr();
+    var now = new Date();
+    el('date').textContent = now.toLocaleDateString(undefined, {
+      weekday: 'long', month: 'long', day: 'numeric'
+    });
+
+    var dn = Object.keys(done[t] || {}).length;
+    var pct = template.length ? Math.round(dn / template.length * 100) : 0;
+    el('fill').style.width = pct + '%';
+    el('counter').textContent = dn + ' of ' + template.length + ' done · 🔥 ' + streak() + '-day streak';
+    el('party').style.display = (template.length > 0 && dn === template.length) ? 'block' : 'none';
+
+    var html = '';
+    SECTIONS.forEach(function (sec) {
+      var tasks = template.filter(function (x) { return x.section === sec.id; });
+      html += '<section class="card"><div class="sec-head">' +
+        '<span class="sec-title">' + sec.emoji + ' ' + sec.name + '</span>' +
+        '<span class="sec-hint">' + sec.hint + '</span></div>';
+      if (tasks.length === 0) {
+        html += '<div class="task"><span class="txt" style="color:var(--soft)">nothing yet — add something below 💜</span></div>';
+      }
+      tasks.forEach(function (task) {
+        var isDone = !!(done[t] && done[t][task.id]);
+        html += '<div class="task">' +
+          '<button class="chk' + (isDone ? ' on' : '') + '" data-action="toggle" data-id="' + task.id + '">✓</button>' +
+          '<span class="txt' + (isDone ? ' done' : '') + '">' + esc(task.text) + '</span>' +
+          '<button class="mini" data-action="edit" data-id="' + task.id + '">✏️</button>' +
+          '<button class="mini" data-action="del" data-id="' + task.id + '">✕</button>' +
+          '</div>';
+      });
+      html += '<form class="add" data-section="' + sec.id + '">' +
+        '<input type="text" placeholder="add a ' + sec.name.toLowerCase() + ' task…" autocomplete="off">' +
+        '<button type="submit">＋</button></form></section>';
+    });
+    el('sections').innerHTML = html;
+  }
+
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-action]');
+    if (!btn) return;
+    var action = btn.getAttribute('data-action');
+    var t = todayStr();
+
+    if (action === 'toggle') {
+      var id = btn.getAttribute('data-id');
+      if (!done[t]) done[t] = {};
+      if (done[t][id]) delete done[t][id];
+      else done[t][id] = true;
+      save(KD, done);
+      checkPerfect();
+      render();
+    }
+    if (action === 'del') {
+      var did = btn.getAttribute('data-id');
+      template = template.filter(function (x) { return x.id !== did; });
+      save(KT, template);
+      if (done[t]) { delete done[t][did]; save(KD, done); }
+      checkPerfect();
+      render();
+    }
+    if (action === 'edit') {
+      var eid = btn.getAttribute('data-id');
+      var task = template.find(function (x) { return x.id === eid; });
+      if (!task) return;
+      var val = prompt('Edit task:', task.text);
+      if (val !== null && val.trim()) {
+        task.text = val.trim();
+        save(KT, template);
+        render();
+      }
+    }
+    if (action === 'resetDay') {
+      if (confirm('Uncheck everything for today?')) {
+        delete done[t];
+        save(KD, done);
+        checkPerfect();
+        render();
+      }
+    }
+  });
+
+  document.addEventListener('submit', function (e) {
+    var form = e.target.closest('form[data-section]');
+    if (!form) return;
+    e.preventDefault();
+    var input = form.querySelector('input');
+    var val = input.value.trim();
+    if (!val) return;
+    template.push({ id: uid(), section: form.getAttribute('data-section'), text: val });
+    save(KT, template);
+    checkPerfect();
+    render();
+  });
+
+  // Fresh page if the day rolls over while the app is open
+  var curDay = todayStr();
+  setInterval(function () {
+    if (todayStr() !== curDay) { curDay = todayStr(); render(); }
+  }, 30000);
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden && todayStr() !== curDay) { curDay = todayStr(); render(); }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
