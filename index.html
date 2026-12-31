@@ -39,15 +39,56 @@
     padding: max(16px, env(safe-area-inset-top)) 16px 40px;
   }
   .wrap { max-width: 480px; margin: 0 auto; }
-  header {
-    display: flex; align-items: center; gap: 12px;
-    margin-bottom: 6px;
+  header { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  h1 { font-size: 21px; letter-spacing: -0.3px; flex: 1; }
+
+  .tabs {
+    display: flex; background: var(--card); border-radius: 99px;
+    padding: 4px; gap: 4px; margin-bottom: 14px;
+    box-shadow: 0 4px 12px rgba(109, 74, 255, 0.08);
   }
-  h1 { font-size: 22px; letter-spacing: -0.3px; }
-  #date { font-size: 14px; color: var(--soft); font-weight: 600; }
+  .tab {
+    flex: 1; border: none; background: transparent; color: var(--soft);
+    font-family: inherit; font-size: 13px; font-weight: 700;
+    padding: 9px 0; border-radius: 99px; cursor: pointer;
+  }
+  .tab.sel { background: var(--accent); color: #fff; }
+
+  .daynav { display: flex; align-items: center; gap: 10px; margin: 8px 0 10px; }
+  .navbtn {
+    flex: none; width: 38px; height: 38px; border-radius: 50%;
+    border: none; background: var(--card); color: var(--accent);
+    font-size: 20px; font-weight: 700; line-height: 1; cursor: pointer;
+    box-shadow: 0 4px 12px rgba(109, 74, 255, 0.12);
+  }
+  .navbtn:active { transform: scale(0.94); }
+  .daylabel { flex: 1; text-align: center; }
+  #date { font-size: 16px; font-weight: 800; }
+  #rel { font-size: 12px; color: var(--soft); font-weight: 600; margin-top: 2px; }
+  .todaychip {
+    border: none; background: var(--accent); color: #fff;
+    border-radius: 99px; padding: 4px 10px; font-size: 11px; font-weight: 700;
+    cursor: pointer; font-family: inherit; margin-left: 4px;
+  }
+
+  .strip { display: flex; gap: 6px; margin-bottom: 16px; }
+  .daybtn {
+    flex: 1; border: none; background: var(--card); border-radius: 14px;
+    padding: 7px 0 5px; display: flex; flex-direction: column; align-items: center;
+    cursor: pointer; font-family: inherit; color: var(--ink);
+    box-shadow: 0 3px 10px rgba(109, 74, 255, 0.07);
+  }
+  .daybtn .wd { font-size: 10px; color: var(--soft); font-weight: 700; text-transform: uppercase; }
+  .daybtn .dn { font-size: 14px; font-weight: 800; }
+  .daybtn .mark { font-size: 10px; height: 13px; color: var(--good); font-weight: 900; }
+  .daybtn.sel { background: var(--accent); }
+  .daybtn.sel .wd, .daybtn.sel .dn, .daybtn.sel .mark { color: #fff; }
+  .daybtn.today { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .daybtn.today.sel { outline: none; }
+
   .track {
     height: 10px; border-radius: 99px; background: var(--accent-soft);
-    overflow: hidden; margin: 12px 0 4px;
+    overflow: hidden; margin: 4px 0 4px;
   }
   .fill {
     height: 100%; width: 0%;
@@ -76,19 +117,12 @@
   }
   .sec-title { font-size: 17px; font-weight: 800; }
   .sec-hint { font-size: 12px; color: var(--soft); }
-  .task {
-    display: flex; align-items: center; gap: 10px;
-    padding: 7px 0;
-  }
+  .task { display: flex; align-items: center; gap: 10px; padding: 7px 0; }
   .chk {
-    flex: none;
-    width: 26px; height: 26px; border-radius: 50%;
-    border: 2px solid var(--accent);
-    background: transparent;
-    color: transparent;
-    font-size: 14px; font-weight: 900; line-height: 1;
-    cursor: pointer;
-    transition: all .15s ease;
+    flex: none; width: 26px; height: 26px; border-radius: 50%;
+    border: 2px solid var(--accent); background: transparent;
+    color: transparent; font-size: 14px; font-weight: 900; line-height: 1;
+    cursor: pointer; transition: all .15s ease;
   }
   .chk.on { background: var(--accent); color: #fff; }
   .txt { flex: 1; font-size: 15px; font-weight: 500; word-break: break-word; }
@@ -107,28 +141,60 @@
     flex: 1; border: none; outline: none;
     background: var(--accent-soft);
     border-radius: 12px; padding: 9px 12px;
-    font-size: 14px; color: var(--ink);
-    font-family: inherit;
+    font-size: 14px; color: var(--ink); font-family: inherit;
   }
   form.add button {
     flex: none; width: 38px; border: none; border-radius: 12px;
     background: var(--accent); color: #fff;
     font-size: 20px; font-weight: 700; cursor: pointer;
   }
-  footer {
-    text-align: center; margin-top: 6px;
+  footer { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; margin-top: 6px; }
+  .linkbtn {
+    border: none; background: transparent; color: var(--soft);
+    font-size: 12px; cursor: pointer; text-decoration: underline;
+    font-family: inherit; padding: 4px 2px;
   }
-  #reset {
-    border: none; background: transparent;
-    color: var(--soft); font-size: 12px; cursor: pointer;
-    text-decoration: underline; font-family: inherit;
+  .footnote { text-align: center; font-size: 11px; color: var(--soft); margin-top: 2px; }
+
+  /* ---------- dashboard ---------- */
+  .rangebar { display: flex; gap: 8px; margin-bottom: 14px; }
+  .rbtn {
+    flex: 1; border: none; font-family: inherit; cursor: pointer;
+    background: var(--card); color: var(--soft); font-weight: 700; font-size: 13px;
+    padding: 10px 0; border-radius: 14px;
+    box-shadow: 0 3px 10px rgba(109, 74, 255, 0.07);
   }
+  .rbtn.sel { background: var(--accent); color: #fff; }
+
+  .statgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+  .stat {
+    background: var(--card); border-radius: 20px; padding: 12px 14px;
+    box-shadow: 0 5px 14px rgba(109, 74, 255, 0.08);
+  }
+  .stat .v { font-size: 22px; font-weight: 800; }
+  .stat .l { font-size: 11px; color: var(--soft); font-weight: 700; margin-top: 2px; }
+
+  .dcard { text-align: center; }
+  .dtitle { font-size: 15px; font-weight: 800; margin-bottom: 6px; }
+  .dcap { font-size: 11.5px; color: var(--soft); margin-top: 6px; line-height: 1.45; }
+  .chart { width: 100%; max-width: 300px; height: auto; display: block; margin: 0 auto; }
+  .chart text { font-family: inherit; }
+  .chart-big { font-size: 24px; font-weight: 800; fill: var(--ink); }
+  .chart-small { font-size: 10px; font-weight: 700; fill: var(--soft); }
+
+  .mrow { display: flex; align-items: center; gap: 10px; padding: 6px 0; }
+  .mrow .mname { width: 34px; font-size: 12px; font-weight: 800; color: var(--soft); text-align: left; }
+  .mbar { flex: 1; height: 12px; border-radius: 99px; background: var(--accent-soft); overflow: hidden; }
+  .mbar > div { height: 100%; border-radius: 99px; background: var(--accent); }
+  .mrow .mpct { width: 52px; text-align: right; font-size: 12px; font-weight: 700; }
+  .mrow .mpct.muted { color: var(--soft); font-weight: 600; }
+  .empty { text-align: center; color: var(--soft); font-size: 13px; padding: 24px 10px; line-height: 1.5; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <svg viewBox="0 0 64 64" width="52" height="52" aria-hidden="true">
+    <svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true">
       <polygon points="12,32 16,7 29,19" fill="#6d4aff"/>
       <polygon points="52,32 48,7 35,19" fill="#6d4aff"/>
       <circle cx="32" cy="37" r="22" fill="#6d4aff"/>
@@ -138,28 +204,50 @@
       <circle cx="41" cy="34" r="2" fill="#2d2350"/>
       <path d="M29 44 q3 3 6 0" stroke="#fff" fill="none" stroke-width="2.5" stroke-linecap="round"/>
     </svg>
-    <div>
-      <h1>Daily Checklist</h1>
-      <div id="date"></div>
-    </div>
+    <h1>Daily Checklist</h1>
   </header>
 
-  <div class="track"><div class="fill" id="fill"></div></div>
-  <div id="counter"></div>
-  <div id="party">🎉 All done — what a lovely day!</div>
+  <div class="tabs">
+    <button class="tab sel" data-action="tab" data-tab="day" id="tabDay">Checklist</button>
+    <button class="tab" data-action="tab" data-tab="dash" id="tabDash">Dashboard</button>
+  </div>
 
-  <div id="sections"></div>
+  <!-- ================= DAY VIEW ================= -->
+  <div id="dayView">
+    <div class="daynav">
+      <button class="navbtn" data-action="prev" aria-label="Previous day">‹</button>
+      <div class="daylabel">
+        <div id="date"></div>
+        <div id="rel"></div>
+      </div>
+      <button class="navbtn" data-action="next" aria-label="Next day">›</button>
+    </div>
 
-  <footer>
-    <button id="reset" data-action="resetDay">uncheck everything for today</button>
-  </footer>
+    <div class="strip" id="strip"></div>
+
+    <div class="track"><div class="fill" id="fill"></div></div>
+    <div id="counter"></div>
+    <div id="party">🎉 All done — what a lovely day!</div>
+
+    <div id="sections"></div>
+
+    <footer>
+      <button class="linkbtn" data-action="resetDay">uncheck everything</button>
+      <button class="linkbtn" data-action="copyPrev">copy from previous day</button>
+      <button class="linkbtn" data-action="clearDay">clear this day's list</button>
+    </footer>
+    <div class="footnote">these only change the day you're viewing</div>
+  </div>
+
+  <!-- ================= DASHBOARD VIEW ================= -->
+  <div id="dashView" style="display:none"></div>
 </div>
 
 <script>
 (function () {
-  var KT = 'cute-todo-template-v1';
+  var KL = 'cute-todo-lists-v1';
   var KD = 'cute-todo-done-v1';
-  var KP = 'cute-todo-perfect-v1';
+  var KT_OLD = 'cute-todo-template-v1';
 
   var SECTIONS = [
     { id: 'morning', emoji: '☀️', name: 'Morning', hint: 'start the day soft' },
@@ -179,6 +267,9 @@
     ['evening', 'Set out clothes for tomorrow']
   ];
 
+  var RAINBOW = ['#ff9ec4', '#ffb38a', '#ffe08a', '#a8e6a3', '#8fd3ff', '#a99bff', '#d3a5ff'];
+  var HEART_PATH = 'M150,245 C105,210 45,172 45,117 C45,82 72,58 104,58 C124,58 141,69 150,87 C159,69 176,58 196,58 C228,58 255,82 255,117 C255,172 195,210 150,245 Z';
+
   function load(key, fallback) {
     try {
       var raw = localStorage.getItem(key);
@@ -194,68 +285,135 @@
       String(d.getMonth() + 1).padStart(2, '0') + '-' +
       String(d.getDate()).padStart(2, '0');
   }
+  function parseKey(k) {
+    var p = k.split('-');
+    return new Date(+p[0], +p[1] - 1, +p[2]);
+  }
+  function shiftKey(key, n) {
+    var d = parseKey(key);
+    d.setDate(d.getDate() + n);
+    return todayStr(d);
+  }
   function uid() {
     return 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
   }
-
-  var template = load(KT, null);
-  if (!template || !Array.isArray(template) || template.length === 0) {
-    template = DEFAULTS.map(function (p) {
-      return { id: uid(), section: p[0], text: p[1] };
-    });
-    save(KT, template);
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
-  var done = load(KD, {});
-  if (typeof done !== 'object' || done === null || Array.isArray(done)) done = {};
-  var perfect = load(KP, {});
-  if (typeof perfect !== 'object' || perfect === null || Array.isArray(perfect)) perfect = {};
-
   function el(id) { return document.getElementById(id); }
 
-  function checkPerfect() {
-    var t = todayStr();
-    var dn = Object.keys(done[t] || {}).length;
-    if (template.length > 0 && dn === template.length) perfect[t] = true;
-    else delete perfect[t];
-    save(KP, perfect);
+  var lists = load(KL, {});
+  if (!lists || typeof lists !== 'object' || Array.isArray(lists)) lists = {};
+  var done = load(KD, {});
+  if (!done || typeof done !== 'object' || Array.isArray(done)) done = {};
+
+  var oldTemplate = load(KT_OLD, null);
+  if (Object.keys(lists).length === 0 && oldTemplate && Array.isArray(oldTemplate) && oldTemplate.length) {
+    var t0 = todayStr();
+    lists[t0] = oldTemplate.map(function (x) {
+      return { id: x.id || uid(), section: x.section, text: x.text };
+    });
+    save(KL, lists);
   }
 
+  var state = { mode: 'day', day: todayStr(), range: '30' };
+
+  // ---------- helpers ----------
+  function prevKey(key) {
+    var keys = Object.keys(lists).filter(function (k) { return k < key; }).sort();
+    return keys.length ? keys[keys.length - 1] : null;
+  }
+  function ensureDay(key) {
+    if (Object.prototype.hasOwnProperty.call(lists, key)) return;
+    var p = prevKey(key);
+    if (p && Array.isArray(lists[p])) {
+      lists[key] = lists[p].map(function (x) {
+        return { id: x.id, section: x.section, text: x.text };
+      });
+    } else {
+      lists[key] = DEFAULTS.map(function (d) {
+        return { id: uid(), section: d[0], text: d[1] };
+      });
+    }
+    save(KL, lists);
+  }
+  function dayStats(key) {
+    var l = lists[key] || [];
+    var d = done[key] || {};
+    var total = l.length;
+    var dn = 0;
+    for (var i = 0; i < l.length; i++) if (d[l[i].id]) dn++;
+    return { total: total, done: dn, pct: total ? dn / total : null };
+  }
+  function isPerfect(key) {
+    var s = dayStats(key);
+    return s.total > 0 && s.done === s.total;
+  }
   function streak() {
     var n = 0;
     var d = new Date();
-    if (!perfect[todayStr(d)]) d.setDate(d.getDate() - 1);
-    while (perfect[todayStr(d)]) { n++; d.setDate(d.getDate() - 1); }
+    if (!isPerfect(todayStr(d))) d.setDate(d.getDate() - 1);
+    var guard = 0;
+    while (guard++ < 400) {
+      if (!isPerfect(todayStr(d))) break;
+      n++;
+      d.setDate(d.getDate() - 1);
+    }
     return n;
   }
 
-  function esc(s) {
-    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-  }
-
-  function render() {
+  // ---------- DAY VIEW ----------
+  function renderDay() {
     var t = todayStr();
-    var now = new Date();
-    el('date').textContent = now.toLocaleDateString(undefined, {
+    ensureDay(state.day);
+    var viewDay = state.day;
+
+    var list = lists[viewDay] || [];
+    var dd = done[viewDay] || {};
+    var dn = list.filter(function (x) { return dd[x.id]; }).length;
+    var isToday = viewDay === t;
+
+    var d = parseKey(viewDay);
+    el('date').textContent = d.toLocaleDateString(undefined, {
       weekday: 'long', month: 'long', day: 'numeric'
     });
 
-    var dn = Object.keys(done[t] || {}).length;
-    var pct = template.length ? Math.round(dn / template.length * 100) : 0;
+    var relTxt = isToday ? 'today' : (viewDay > t ? 'planning ahead ✍️' : 'looking back');
+    el('rel').innerHTML = relTxt + (isToday ? '' :
+      ' <button class="todaychip" data-action="goto" data-day="' + t + '">jump to today</button>');
+
+    var strip = '';
+    for (var o = -3; o <= 3; o++) {
+      var k = shiftKey(t, o);
+      var dayDate = parseKey(k);
+      var hasList = Array.isArray(lists[k]) && lists[k].length > 0;
+      strip += '<button class="daybtn' + (k === viewDay ? ' sel' : '') + (k === t ? ' today' : '') +
+        '" data-action="goto" data-day="' + k + '">' +
+        '<span class="wd">' + dayDate.toLocaleDateString(undefined, { weekday: 'narrow' }) + '</span>' +
+        '<span class="dn">' + dayDate.getDate() + '</span>' +
+        '<span class="mark">' + (isPerfect(k) ? '✓' : (hasList ? '·' : '')) + '</span>' +
+        '</button>';
+    }
+    el('strip').innerHTML = strip;
+
+    var pct = list.length ? Math.round(dn / list.length * 100) : 0;
     el('fill').style.width = pct + '%';
-    el('counter').textContent = dn + ' of ' + template.length + ' done · 🔥 ' + streak() + '-day streak';
-    el('party').style.display = (template.length > 0 && dn === template.length) ? 'block' : 'none';
+    el('counter').textContent = list.length
+      ? dn + ' of ' + list.length + ' done · 🔥 ' + streak() + '-day streak'
+      : 'nothing planned for this day yet';
+    el('party').style.display = (list.length > 0 && dn === list.length) ? 'block' : 'none';
 
     var html = '';
     SECTIONS.forEach(function (sec) {
-      var tasks = template.filter(function (x) { return x.section === sec.id; });
+      var tasks = list.filter(function (x) { return x.section === sec.id; });
       html += '<section class="card"><div class="sec-head">' +
         '<span class="sec-title">' + sec.emoji + ' ' + sec.name + '</span>' +
         '<span class="sec-hint">' + sec.hint + '</span></div>';
       if (tasks.length === 0) {
-        html += '<div class="task"><span class="txt" style="color:var(--soft)">nothing yet — add something below 💜</span></div>';
+        html += '<div class="task"><span class="txt" style="color:var(--soft)">nothing here yet 💜</span></div>';
       }
       tasks.forEach(function (task) {
-        var isDone = !!(done[t] && done[t][task.id]);
+        var isDone = !!dd[task.id];
         html += '<div class="task">' +
           '<button class="chk' + (isDone ? ' on' : '') + '" data-action="toggle" data-id="' + task.id + '">✓</button>' +
           '<span class="txt' + (isDone ? ' done' : '') + '">' + esc(task.text) + '</span>' +
@@ -270,11 +428,220 @@
     el('sections').innerHTML = html;
   }
 
+  // ---------- CHART BUILDERS ----------
+  function petalPath(len) {
+    var w = Math.min(11, 4 + len * 0.1);
+    return 'M0,0 C-' + (w * 0.9) + ',-' + (len * 0.35) + ' -' + (w * 0.75) + ',-' + (len * 0.78) + ' 0,-' + len +
+           ' C' + (w * 0.75) + ',-' + (len * 0.78) + ' ' + (w * 0.9) + ',-' + (len * 0.35) + ' 0,0 Z';
+  }
+
+  // items: [{ pct: 0..1|null }] drawn as petals around a centre
+  function bloomSVG(items, centreLabel) {
+    var cx = 160, cy = 160, n = items.length;
+    var minLen = 15, maxLen = 116;
+    var svg = '<svg viewBox="0 0 320 320" class="chart">';
+    items.forEach(function (it, i) {
+      var ang = -90 + i * (360 / n);
+      var pct = it.pct == null ? 0 : it.pct;
+      var len = minLen + (maxLen - minLen) * pct;
+      var op = it.pct == null ? 0.10 : (0.20 + 0.80 * pct);
+      svg += '<path d="' + petalPath(len) + '" transform="translate(' + cx + ',' + cy + ') rotate(' +
+        ang.toFixed(2) + ')" fill="var(--accent)" fill-opacity="' + op.toFixed(3) + '"/>';
+    });
+    svg += '<circle cx="' + cx + '" cy="' + cy + '" r="31" fill="var(--card)"/>';
+    svg += '<text x="' + cx + '" y="' + (cy + 8) + '" text-anchor="middle" class="chart-big">' + centreLabel + '</text>';
+    svg += '</svg>';
+    return svg;
+  }
+
+  function heartSVG(pct) {
+    pct = pct == null ? 0 : pct;
+    var top = 52, bottom = 246;
+    var y = bottom - (bottom - top) * pct;
+    var svg = '<svg viewBox="0 0 300 300" class="chart">';
+    svg += '<defs><clipPath id="heartClip"><path d="' + HEART_PATH + '"/></clipPath></defs>';
+    svg += '<path d="' + HEART_PATH + '" fill="var(--accent-soft)"/>';
+    if (pct > 0) {
+      svg += '<g clip-path="url(#heartClip)"><rect x="0" y="' + y.toFixed(1) +
+        '" width="300" height="' + (bottom - y).toFixed(1) + '" fill="var(--accent)"/></g>';
+    }
+    svg += '<text x="150" y="288" text-anchor="middle" class="chart-big">' + Math.round(pct * 100) + '%</text>';
+    svg += '</svg>';
+    return svg;
+  }
+
+  // weekdays: array of 7 pct|null, Monday first
+  function rainbowSVG(weekdays) {
+    var cx = 160, cy = 250;
+    var radii = [128, 108, 88, 68, 48, 28, 8];
+    var labels = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+    var svg = '<svg viewBox="0 0 320 300" class="chart">';
+    for (var i = 0; i < 7; i++) {
+      var r = radii[i];
+      var path = 'M' + (cx - r) + ',' + cy + ' A' + r + ',' + r + ' 0 0 1 ' + (cx + r) + ',' + cy;
+      var arcLen = Math.PI * r;
+      var p = weekdays[i] == null ? 0 : weekdays[i];
+      svg += '<path d="' + path + '" fill="none" stroke="var(--accent-soft)" stroke-width="12" stroke-linecap="round"/>';
+      if (p > 0) {
+        svg += '<path d="' + path + '" fill="none" stroke="' + RAINBOW[i] +
+          '" stroke-width="12" stroke-linecap="round" stroke-dasharray="' + arcLen.toFixed(1) +
+          '" stroke-dashoffset="' + (arcLen * (1 - p)).toFixed(1) + '"/>';
+      }
+      svg += '<text x="' + (cx - r - 12) + '" y="' + (cy + 4) + '" text-anchor="end" class="chart-small">' + labels[i] + '</text>';
+    }
+    svg += '</svg>';
+    return svg;
+  }
+
+  // ---------- DASHBOARD ----------
+  function renderDash() {
+    var t = new Date();
+    var keys = [];
+    if (state.range === '30') {
+      for (var i = 29; i >= 0; i--) {
+        var d = new Date(t);
+        d.setDate(d.getDate() - i);
+        keys.push(todayStr(d));
+      }
+    } else {
+      var y = t.getFullYear();
+      var cur = new Date(y, 0, 1);
+      var end = new Date(y, 11, 31);
+      while (cur <= end) {
+        keys.push(todayStr(cur));
+        cur = new Date(y, cur.getMonth(), cur.getDate() + 1);
+      }
+    }
+
+    var stats = keys.map(function (k) { return { key: k, s: dayStats(k) }; });
+
+    var totalTasks = 0, totalDone = 0, perfectDays = 0;
+    var best = null;
+    var weekdayTotals = [0, 0, 0, 0, 0, 0, 0];
+    var weekdayCounts = [0, 0, 0, 0, 0, 0, 0];
+
+    stats.forEach(function (x) {
+      totalTasks += x.s.total;
+      totalDone += x.s.done;
+      if (x.s.total > 0 && x.s.done === x.s.total) perfectDays++;
+      if (x.s.total > 0) {
+        if (!best || x.s.pct > best.s.pct || (x.s.pct === best.s.pct && x.s.done > best.s.done)) best = x;
+        // Monday = 0 ... Sunday = 6
+        var wd = (parseKey(x.key).getDay() + 6) % 7;
+        weekdayTotals[wd] += x.s.pct;
+        weekdayCounts[wd]++;
+      }
+    });
+
+    var overall = totalTasks ? totalDone / totalTasks : null;
+    var weekdayAvg = weekdayTotals.map(function (sum, i) {
+      return weekdayCounts[i] ? sum / weekdayCounts[i] : null;
+    });
+
+    var html = '';
+
+    html += '<div class="rangebar">' +
+      '<button class="rbtn' + (state.range === '30' ? ' sel' : '') + '" data-action="range" data-range="30">last 30 days</button>' +
+      '<button class="rbtn' + (state.range === 'year' ? ' sel' : '') + '" data-action="range" data-range="year">this year</button>' +
+      '</div>';
+
+    if (totalTasks === 0) {
+      html += '<div class="card dcard"><div class="empty">No tasks logged yet in this period 🌱<br>' +
+        'Check some off on the Checklist tab and watch your garden grow.</div></div>';
+      el('dashView').innerHTML = html;
+      return;
+    }
+
+    var bestLabel = best ? parseKey(best.key).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }) : '—';
+
+    html += '<div class="statgrid">' +
+      '<div class="stat"><div class="v">' + totalDone + '</div><div class="l">tasks completed</div></div>' +
+      '<div class="stat"><div class="v">' + Math.round((overall || 0) * 100) + '%</div><div class="l">completion rate</div></div>' +
+      '<div class="stat"><div class="v">' + perfectDays + '</div><div class="l">perfect days</div></div>' +
+      '<div class="stat"><div class="v" style="font-size:15px;line-height:1.5">' + bestLabel + '</div><div class="l">best day</div></div>' +
+      '</div>';
+
+    // flower
+    if (state.range === '30') {
+      html += '<section class="card dcard"><div class="dtitle">🌸 Your last 30 days</div>' +
+        bloomSVG(stats.map(function (x) { return { pct: x.s.pct }; }), Math.round((overall || 0) * 100) + '%') +
+        '<div class="dcap">one petal per day — bigger and brighter means more tasks checked off. ' +
+        'Faint petals are days with no list.</div></section>';
+    } else {
+      // 12 month petals
+      var months = [];
+      for (var m = 0; m < 12; m++) {
+        var mt = 0, md = 0;
+        for (var dd2 = 1; dd2 <= 31; dd2++) {
+          var dt = new Date(t.getFullYear(), m, dd2);
+          if (dt.getMonth() !== m) break;
+          var s = dayStats(todayStr(dt));
+          mt += s.total;
+          md += s.done;
+        }
+        months.push({ pct: mt ? md / mt : null, total: mt, done: md, name: dt });
+      }
+      html += '<section class="card dcard"><div class="dtitle">🌷 Your year in flowers</div>' +
+        bloomSVG(months.map(function (x) { return { pct: x.pct }; }), Math.round((overall || 0) * 100) + '%') +
+        '<div class="dcap">one petal per month, starting with January at the top and going clockwise. ' +
+        'Bigger petal = more of that month\'s tasks completed.</div></section>';
+
+      // monthly bars
+      var rowsHtml = '<section class="card dcard"><div class="dtitle">📅 Month by month</div><div style="margin-top:6px">';
+      months.forEach(function (mo, i) {
+        var p = mo.pct == null ? 0 : mo.pct;
+        var label = new Date(t.getFullYear(), i, 1).toLocaleDateString(undefined, { month: 'short' });
+        rowsHtml += '<div class="mrow">' +
+          '<span class="mname">' + label + '</span>' +
+          '<div class="mbar"><div style="width:' + (p * 100).toFixed(0) + '%"></div></div>' +
+          '<span class="mpct' + (mo.pct == null ? ' muted' : '') + '">' +
+          (mo.pct == null ? '—' : Math.round(p * 100) + '%') + '</span></div>';
+      });
+      rowsHtml += '</div></section>';
+      html += rowsHtml;
+    }
+
+    // heart
+    html += '<section class="card dcard"><div class="dtitle">💜 Overall completion</div>' +
+      heartSVG(overall) + '<div class="dcap">' +
+      totalDone + ' of ' + totalTasks + ' tasks done in this period.</div></section>';
+
+    // rainbow
+    var wdNames = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+    var cap = weekdayAvg.map(function (p, i) {
+      return p == null ? null : wdNames[i].slice(0, 3) + ' ' + Math.round(p * 100) + '%';
+    }).filter(Boolean).join(' · ');
+    html += '<section class="card dcard"><div class="dtitle">🌈 Your week, on average</div>' +
+      rainbowSVG(weekdayAvg) +
+      '<div class="dcap">' + (cap || 'not enough days yet') + '<br>outer band = Monday, inner band = Sunday</div></section>';
+
+    el('dashView').innerHTML = html;
+  }
+
+  function render() {
+    document.querySelectorAll('.tab').forEach(function (b) {
+      b.classList.toggle('sel', b.getAttribute('data-tab') === state.mode);
+    });
+    el('dayView').style.display = state.mode === 'day' ? 'block' : 'none';
+    el('dashView').style.display = state.mode === 'dash' ? 'block' : 'none';
+    if (state.mode === 'day') renderDay();
+    else renderDash();
+  }
+
+  // ---------- EVENTS ----------
   document.addEventListener('click', function (e) {
     var btn = e.target.closest('[data-action]');
     if (!btn) return;
     var action = btn.getAttribute('data-action');
-    var t = todayStr();
+
+    if (action === 'tab') { state.mode = btn.getAttribute('data-tab'); render(); return; }
+    if (action === 'range') { state.range = btn.getAttribute('data-range'); render(); return; }
+
+    if (action === 'prev') { state.day = shiftKey(state.day, -1); render(); return; }
+    if (action === 'next') { state.day = shiftKey(state.day, 1); render(); return; }
+    if (action === 'goto') { state.day = btn.getAttribute('data-day'); render(); return; }
+
+    var t = state.day;
 
     if (action === 'toggle') {
       var id = btn.getAttribute('data-id');
@@ -282,35 +649,52 @@
       if (done[t][id]) delete done[t][id];
       else done[t][id] = true;
       save(KD, done);
-      checkPerfect();
       render();
     }
     if (action === 'del') {
       var did = btn.getAttribute('data-id');
-      template = template.filter(function (x) { return x.id !== did; });
-      save(KT, template);
+      lists[t] = (lists[t] || []).filter(function (x) { return x.id !== did; });
+      save(KL, lists);
       if (done[t]) { delete done[t][did]; save(KD, done); }
-      checkPerfect();
       render();
     }
     if (action === 'edit') {
       var eid = btn.getAttribute('data-id');
-      var task = template.find(function (x) { return x.id === eid; });
+      var task = (lists[t] || []).find(function (x) { return x.id === eid; });
       if (!task) return;
       var val = prompt('Edit task:', task.text);
       if (val !== null && val.trim()) {
         task.text = val.trim();
-        save(KT, template);
+        save(KL, lists);
         render();
       }
     }
     if (action === 'resetDay') {
-      if (confirm('Uncheck everything for today?')) {
+      if (confirm('Uncheck everything for this day?')) {
         delete done[t];
         save(KD, done);
-        checkPerfect();
         render();
       }
+    }
+    if (action === 'clearDay') {
+      if (confirm('Remove all tasks from this day\'s list?')) {
+        lists[t] = [];
+        delete done[t];
+        save(KL, lists);
+        save(KD, done);
+        render();
+      }
+    }
+    if (action === 'copyPrev') {
+      var p = prevKey(t);
+      if (!p) { alert('No earlier day to copy from.'); return; }
+      lists[t] = (lists[p] || []).map(function (x) {
+        return { id: x.id, section: x.section, text: x.text };
+      });
+      delete done[t];
+      save(KL, lists);
+      save(KD, done);
+      render();
     }
   });
 
@@ -321,19 +705,28 @@
     var input = form.querySelector('input');
     var val = input.value.trim();
     if (!val) return;
-    template.push({ id: uid(), section: form.getAttribute('data-section'), text: val });
-    save(KT, template);
-    checkPerfect();
+    ensureDay(state.day);
+    lists[state.day].push({
+      id: uid(),
+      section: form.getAttribute('data-section'),
+      text: val
+    });
+    save(KL, lists);
     render();
   });
 
-  // Fresh page if the day rolls over while the app is open
   var curDay = todayStr();
-  setInterval(function () {
-    if (todayStr() !== curDay) { curDay = todayStr(); render(); }
-  }, 30000);
+  function maybeNewDay() {
+    var t = todayStr();
+    if (t !== curDay) {
+      if (state.day === curDay) state.day = t;
+      curDay = t;
+      render();
+    }
+  }
+  setInterval(maybeNewDay, 30000);
   document.addEventListener('visibilitychange', function () {
-    if (!document.hidden && todayStr() !== curDay) { curDay = todayStr(); render(); }
+    if (!document.hidden) maybeNewDay();
   });
 
   render();
